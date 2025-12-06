@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio - TradeSite Pro</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,
+        <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 384 512'>
+            <path fill='%233498db' d='M349.4 44.6c5.9-13.7 1.5-29.7-10.6-38.5s-28.6-8-39.9 1.8l-256 224c-10 8.8-13.6 22.9-8.9 35.3S50.7 288 64 288H175.5L98.6 467.4c-5.9 13.7-1.5 29.7 10.6 38.5s28.6 8 39.9-1.8l256-224c10-8.8 13.6-22.9 8.9-35.3s-16.6-20.7-30-20.7H272.5L349.4 44.6z'/>
+        </svg>"
+    />
+
+    <style>
+      :root {
+        --primary: #3498db;
+        --primary-dark: #0d5889;
+        --secondary: #ff6584;
+        --dark: #2a2d3e;
+        --darker: #1f2232;
+        --light: #f7f9fc;
+        --gray: #8c8e9a;
+        --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: var(--light);
+        color: var(--dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header Styles */
+      header {
+        background-color: white;
+        box-shadow: var(--shadow);
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        font-size: 28px;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+      }
+
+      .logo i {
+        margin-right: 10px;
+        font-size: 24px;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 500;
+        transition: var(--transition);
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .nav-links a:after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -5px;
+        left: 0;
+        background-color: var(--primary);
+        transition: var(--transition);
+      }
+
+      .nav-links a:hover:after {
+        width: 100%;
+      }
+
+      .cta-button {
+        background: linear-gradient(to right, #3498db, #2c3e50);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 50px;
+        font-weight: 600;
+        transition: var(--transition);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .cta-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Hamburger Menu Styles */
+      .hamburger {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 24px;
+        color: var(--primary);
+        cursor: pointer;
+        transition: var(--transition);
+      }
+
+      .hamburger:hover {
+        color: var(--primary-dark);
+        transform: scale(1.1);
+      }
+
+      .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+      }
+
+      .nav-links a.active {
+        color: var(--primary);
+      }
+
+      .nav-links a.active:after {
+        width: 100%;
+      }
+
+      /* Hero Section */
+      .page-hero {
+        padding: 180px 0 100px;
+        text-align: center;
+      }
+
+      .page-hero h1 {
+        font-size: 3.5rem;
+        color: var(--dark);
+        margin-bottom: 20px;
+      }
+
+      .page-hero p {
+        font-size: 1.3rem;
+        color: var(--gray);
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      /* Portfolio Section */
+      .portfolio-section {
+        padding: 80px 0;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      }
+
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 40px;
+        margin-top: 60px;
+      }
+
+      .portfolio-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+      }
+
+      .portfolio-card:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      .portfolio-image {
+        height: 240px;
+        width: 100%;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .portfolio-content {
+        padding: 30px;
+      }
+
+      .portfolio-title {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 10px;
+      }
+
+      .portfolio-badge {
+        display: inline-block;
+        background: rgba(108, 99, 255, 0.1);
+        color: var(--primary);
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        margin-bottom: 15px;
+      }
+
+      .portfolio-result {
+        color: #f97316;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 15px;
+      }
+
+      .portfolio-description {
+        color: var(--gray);
+        margin-bottom: 25px;
+        line-height: 1.7;
+      }
+
+      .demo-button {
+        display: inline-block;
+        background: var(--primary);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: var(--transition);
+        box-shadow: 0 5px 15px rgba(108, 99, 255, 0.3);
+      }
+
+      .demo-button:hover {
+        background: var(--primary-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(108, 99, 255, 0.4);
+      }
+
+      /* CTA Section */
+      .cta-section {
+        padding: 100px 0;
+        text-align: center;
+        background: white;
+      }
+
+      .cta-section h3 {
+        font-size: 2.2rem;
+        margin-bottom: 20px;
+        color: var(--dark);
+      }
+
+      .cta-section p {
+        font-size: 1.2rem;
+        color: var(--gray);
+        max-width: 700px;
+        margin: 0 auto 30px;
+      }
+
+      .cta-button-large {
+        background: #f97316;
+        color: white;
+        padding: 16px 35px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 1.1rem;
+        transition: var(--transition);
+        display: inline-block;
+        box-shadow: 0 5px 15px rgba(249, 115, 22, 0.3);
+      }
+
+      .cta-button-large:hover {
+        background: #e56714;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(249, 115, 22, 0.4);
+      }
+
+      /* Footer */
+      footer {
+        background: var(--darker);
+        color: white;
+        padding: 80px 0 30px;
+      }
+
+      .footer-content {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 50px;
+        animation: fadeInUp 1s ease-out 1.3s both;
+      }
+
+      .footer-column h3 {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        position: relative;
+      }
+
+      .footer-column h3:after {
+        content: "";
+        position: absolute;
+        width: 40px;
+        height: 3px;
+        background: var(--primary);
+        bottom: -10px;
+        left: 0;
+      }
+
+      .footer-links {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 12px;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        transition: var(--transition);
+      }
+
+      .footer-links a:hover {
+        color: white;
+        padding-left: 5px;
+      }
+
+      .social-links {
+        display: flex;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-link {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+      }
+
+      .social-link:hover {
+        background: var(--primary);
+        transform: translateY(-3px);
+      }
+
+      .copyright {
+        text-align: center;
+        padding-top: 30px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        color: #aaa;
+        font-size: 0.9rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 992px) {
+        .page-hero h1 {
+          font-size: 2.8rem;
+        }
+
+        .portfolio-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 768px) {
+        .hamburger {
+          display: block;
+        }
+
+        .nav-menu {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          width: 100%;
+          background: white;
+          flex-direction: column;
+          padding: 20px 0;
+          box-shadow: var(--shadow);
+          transform: translateY(-100%);
+          opacity: 0;
+          visibility: hidden;
+          transition: var(--transition);
+        }
+
+        .nav-menu.active {
+          transform: translateY(0);
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .nav-links {
+          flex-direction: column;
+          align-items: center;
+          margin: 0;
+        }
+
+        .nav-links li {
+          margin: 10px 0;
+        }
+
+        .cta-button {
+          margin-top: 15px;
+        }
+
+        .page-hero {
+          padding: 150px 0 80px;
+        }
+
+        .page-hero h1 {
+          font-size: 2.2rem;
+        }
+
+        .page-hero p {
+          font-size: 1.1rem;
+        }
+
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .page-hero h1 {
+          font-size: 1.8rem;
+        }
+
+        .portfolio-content {
+          padding: 25px;
+        }
+
+        .portfolio-title {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="index.html" class="logo">
+            <i class="fas fa-bolt"></i>TradeSite Pro
+          </a>
+          <button class="hamburger" id="hamburger">
+            <i class="fas fa-bars"></i>
+          </button>
+          <div class="nav-menu">
+            <ul class="nav-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#templates">Ready Websites</a></li>
+              <li><a href="index.html#features">Features</a></li>
+              <li><a href="portfolio.html" class="active">Portfolio</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="index.html#blog">Blog</a></li>
+              <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <a href="mailto:hello.tradesitepro@gmail.com" class="cta-button"
+              >Get Started</a
+            >
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>A Few of the Websites We've Built & Delivered for US Clients</h1>
+        <p>
+          We've handed over 70+ profitable sites since 2023. Here are three
+          examples (many more delivered privately under NDA).
+        </p>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio-section">
+      <div class="container">
+        <div class="portfolio-grid">
+          <!-- Project 1 -->
+          <div class="portfolio-card">
+            <div
+              class="portfolio-image"
+              style="
+                background: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')
+                    center/cover;
+              "
+            ></div>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">ProLine Electric – Dallas, TX</h3>
+              <span class="portfolio-badge">Delivered January, 2025</span>
+              <p class="portfolio-result">
+                → 67 booked service calls in first 30 days
+              </p>
+              <p class="portfolio-description">
+                Modern, fast-loading website for a licensed electrician.
+                Includes service area pages, Google reviews integration, 24/7
+                call booking form, and SEO setup for "electrician near me"
+                searches.
+              </p>
+              <a
+                href="https://pro-line-electric.vercel.app"
+                target="_blank"
+                class="demo-button"
+                >Live Demo</a
+              >
+            </div>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="portfolio-card">
+            <div
+              class="portfolio-image"
+              style="
+                background: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://tse3.mm.bing.net/th/id/OIP.7Dm5ThGjzJ7LkOL1KK8a8AHaE8?cb=ucfimg2&ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3')
+                    center/cover;
+              "
+            ></div>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">
+                Golden State Plumbing – California, LA
+              </h3>
+              <span class="portfolio-badge">Delivered March, 2025</span>
+              <p class="portfolio-result">
+                → 17 service calls booked in first 20 days (emergency plumbing &
+                installations)
+              </p>
+              <p class="portfolio-description">
+                Professional one-page plumbing services website with service
+                listings, customer testimonials, and contact features. Includes
+                24/7 call button, service area map, and more.
+              </p>
+              <a
+                href="https://golden-state-plumbing.vercel.app/"
+                target="_blank"
+                class="demo-button"
+                >Live Demo</a
+              >
+            </div>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="portfolio-card">
+            <div
+              class="portfolio-image"
+              style="
+                background: linear-gradient(
+                    rgba(0, 0, 0, 0.3),
+                    rgba(0, 0, 0, 0.3)
+                  ),
+                  url('https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')
+                    center/cover;
+              "
+            ></div>
+            <div class="portfolio-content">
+              <h3 class="portfolio-title">EliteRoof Masters – Dallas, TX</h3>
+              <span class="portfolio-badge">Delivered January, 2025</span>
+              <p class="portfolio-result">
+                → Went from 0 to 29 booked roofing jobs in first month
+              </p>
+              <p class="portfolio-description">
+                High-converting roofing contractor website with before/after
+                gallery, FAQ, Blog, contact form, local SEO optimization and
+                many more.
+              </p>
+              <a
+                href="https://roof-masters-ruby.vercel.app/"
+                target="_blank"
+                class="demo-button"
+                >Live Demo</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="container">
+        <h3>Want to see more examples or have us build yours next?</h3>
+        <p>Drop us a message — most replies same day (US hours).</p>
+        <a href="mailto:hello.tradesitepro@gmail.com" class="cta-button-large"
+          >Message Us for Private Case Studies</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>TradeSite Pro</h3>
+            <p>
+              Fully built e-commerce stores, contractor & service sites —
+              designed, stocked, SEO-optimized, and transferred to you 100%.
+              Pick one or have us build yours from scratch. Live in 7 days or
+              less.
+            </p>
+            <div class="social-links">
+              <a
+                href="https://www.facebook.com/TradeSitePro"
+                class="social-link"
+                ><i class="fab fa-facebook-f"></i
+              ></a>
+              <a href="https://x.com/TradeSitePro" class="social-link"
+                ><i class="fab fa-twitter"></i
+              ></a>
+              <a
+                href="https://www.instagram.com/tradesite_pro"
+                class="social-link"
+                ><i class="fab fa-instagram"></i
+              ></a>
+              <a href="#" class="social-link"
+                ><i class="fab fa-linkedin-in"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="index.html#templates">Ready Websites</a></li>
+              <li><a href="index.html#features">Features</a></li>
+              <li><a href="portfolio.html">Portfolio</a></li>
+              <li><a href="about.html" class="active">About Us</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Categories</h3>
+            <ul class="footer-links">
+              <li><a href="index.html#templates">Business</a></li>
+              <li><a href="index.html#templates">Portfolio</a></li>
+              <li><a href="index.html#templates">E-commerce</a></li>
+              <li><a href="index.html#templates">Blog</a></li>
+              <li><a href="index.html#templates">Landing Pages</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-column">
+            <h3>Contact Us</h3>
+            <ul class="footer-links">
+              <li>
+                <i class="fas fa-envelope"></i
+                ><a
+                  href="mailto:hello.tradesitepro@gmail.com"
+                  style="all: unset; cursor: pointer; font-size: 1.2rem"
+                >
+                  hello.tradesitepro@gmail.com</a
+                >
+              </li>
+              <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="copyright">
+          <p>
+            &copy; <span id="copyright-year">2025</span> TradeSite Pro. All
+            rights reserved. | Best Website Agency
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Hamburger menu functionality
+      const hamburger = document.getElementById("hamburger");
+      const navMenu = document.querySelector(".nav-menu");
+
+      hamburger.addEventListener("click", function () {
+        navMenu.classList.toggle("active");
+        hamburger.innerHTML = navMenu.classList.contains("active")
+          ? '<i class="fas fa-times"></i>'
+          : '<i class="fas fa-bars"></i>';
+      });
+
+      // Close mobile menu when clicking on a link
+      document.querySelectorAll(".nav-links a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navMenu.classList.remove("active");
+          hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+        });
+      });
+
+      // Update copyright year
+      const yearElement = document.getElementById("copyright-year");
+      if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+      }
+    </script>
+  </body>
+</html>
